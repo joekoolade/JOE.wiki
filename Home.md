@@ -241,4 +241,4 @@ First GC cycle works but thread crashes shortly after.
         XMM12=00000000000000000000000000000000 XMM13=00000000000000000000000000000000
         XMM14=00000000000000000000000000000000 XMM15=00000000000000000000000000000000
 
-Creating a new class Trace to create a trace events in hope of finding the cause.
+Creating a new class Trace to create a trace events in hope of finding the cause. I have been debugging this issue for the past week.
