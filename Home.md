@@ -2,6 +2,37 @@
 
 January 3, 2020
 
+Crash is happening in `CharsetEncoder.encode(Ljava/nio/CharBuffer;)Ljava/nio/ByteBuffer;`
+
+        Working Directory /Users/joe/github/JOE/jikesrvm-hg/target/BaseBaseRefCount_x86_64-osx/
+        Processing RVM.map
+        ## td 000000000451c4d8
+        Thread 451c4d8 Plato index 5 slot 6
+        fp 48b0c38 sp 48b0ba8
+        ctxt fp 48b0c38 ip bb8 gprs 4527578
+        048b0ba8: 0000000000001010 0000000000000008 ................
+        048b0bb8: 0000000000000203 00000000048b0bd8 ................
+        048b0bc8: 0000000000000000 00000000044cf298 ..........L.....
+        048b0bd8: 0000000003097d27 0000000004473bd8 '}.......;G.....
+        048b0be8: 0000000004473038 0000000004473bd8 80G......;G.....
+        048b0bf8: 0000000000000002 0000000000000001 ................
+        048b0c08: 00000000044cf298 000000000447b098 ..L.......G.....
+        048b0c18: 00000000044cf208 0000000000000000 ..L.............
+        048b0c28: 0000000000000000 000000000000062b ........+.......
+        048b0c38: 00000000048b0cb8 00000000030981aa ................
+        CharsetEncoder.encode(Ljava/nio/CharBuffer;)Ljava/nio/ByteBuffer;
+        048b0cb8: String.getBytes(Ljava/nio/charset/Charset;)[B
+        048b0d18: String.getBytes(Ljava/lang/String;)[B
+        048b0d60: PrintStream.writeChars([CII)V
+        048b0dc0: PrintStream.print(Ljava/lang/String;Z)V
+        048b0e28: PrintStream.println(Ljava/lang/String;)V
+        048b0e78: DiningPhilosophers$Philosopher.status(Ljava/lang/String;)V
+        048b0ec0: DiningPhilosophers$Philosopher.run()V
+        048b0f10: Thread.run()V
+        048b0f48: RVMThread.run()V
+        048b0f98: RVMThread.startoff()V
+        048b0fd8: fffffffd
+
 First GC cycle works but thread crashes shortly after.
 
         Confucius: Picking up fork 4
