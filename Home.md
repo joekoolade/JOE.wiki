@@ -1,6 +1,10 @@
 # What' Happening
 
-January 3, 2020
+January 26, 2021
+
+Finally got the Trace class added. Still have not found my bug happening first garbage collection. But from the tracing, the issue is not with the interrupts. Will probably start adding traces to the GC next.
+
+January 3, 2021
 
 Crash is happening in `CharsetEncoder.encode(Ljava/nio/CharBuffer;)Ljava/nio/ByteBuffer;`
 
