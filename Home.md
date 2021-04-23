@@ -1,5 +1,66 @@
 # What' Happening
 
+April 23, 2021
+
+We are booting the JOE image! This is a big step.
+
+    BaseBaseRefCount_x86_64-osx % ../../scripts/ljoe_x86_64
+    SeaBIOS (version rel-1.14.0-0-g155821a1990b-prebuilt.qemu.org)
+    
+    iPXE v1.0.0-591-g7aee315
+    iPXE (http://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+07F91130+07F51130 CA00
+    
+    
+    Booting from ROM..The Start
+    MemoryManager: start=0x505d000 end=0x905d000 maxHeapSize=0x4000000
+    vm internal error at:
+    Thread # 1
+    Bogus looking frame pointer: 0x25fbd20 not dumping stack
+    ********************************************************************************
+    *                      Abnormal termination of Jikes RVM                       *
+    * Jikes RVM terminated abnormally indicating a problem in the virtual machine. *
+    * Jikes RVM relies on community support to get debug information. Help improve *
+    * Jikes RVM for everybody by reporting this error. Please see:                 *
+    *                    http://www.jikesrvm.org/ReportingBugs/                    *
+    ********************************************************************************
+    EXIT  124
+    Thread  1: VM.sysFail(): We're in a (likely) recursive call to VM.sysFail(),  2 deep
+       sysFail was called with the message: vm internal error at:
+    vm internal error at:
+    Thread # 1
+    Bogus looking frame pointer: 0x25fbbd8 not dumping stack
+    ********************************************************************************
+    *                      Abnormal termination of Jikes RVM                       *
+    * Jikes RVM terminated abnormally indicating a problem in the virtual machine. *
+    * Jikes RVM relies on community support to get debug information. Help improve *
+    * Jikes RVM for everybody by reporting this error. Please see:                 *
+    *                    http://www.jikesrvm.org/ReportingBugs/                    *
+    ********************************************************************************
+    Thread  1: VM.shutdown(): We're in a (likely) recursive call to VM.shutdown(),  2 deep
+    
+    EXIT  124
+    Thread  1: VM.sysFail(): We're in a (likely) recursive call to VM.sysFail(),  3 deep
+       sysFail was called with the message: vm internal error at:
+    vm internal error at:
+    Thread # 1
+    Bogus looking frame pointer: 0x25fba90 not dumping stack
+    ********************************************************************************
+    *                      Abnormal termination of Jikes RVM                       *
+    * Jikes RVM terminated abnormally indicating a problem in the virtual machine. *
+    * Jikes RVM relies on community support to get debug information. Help improve *
+    * Jikes RVM for everybody by reporting this error. Please see:                 *
+    *                    http://www.jikesrvm.org/ReportingBugs/                    *
+    ********************************************************************************
+    Thread  1: VM.shutdown(): We're in a (likely) recursive call to VM.shutdown(),  3 deep
+    
+    EXIT  124
+    Thread  1: VM.sysFail(): We're in a (likely) recursive call to VM.sysFail(),  4 deep
+       sysFail was called with the message: vm internal error at:
+    VM.dieAbruptlyRecursiveSystemTrouble(): Dying abruptly; we're stuck in a recursive shutdown/exit.
+    EXIT  128
+    QEMU 5.2.0 monitor - type 'help' for more information
+
+
 April 18, 2021
 
 Was working on fixing how Classpath was compiled and built but came to the realization that the project needed to resync with the latest JikesRVM release and transition over to OpenJDK6. This is happening here: [New JOE](https://github.com/joekoolade/JikesRVM). Current state of this is it can build a non-working boot image. This will only work on a Mac OSX machine (will get to building from linux later). I will be developing and working in this new forked repo until I get JOE running the Dining Philosophers again. Then I will transition that new code into the JOE repo.
