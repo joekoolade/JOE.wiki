@@ -1,5 +1,532 @@
 # What' Happening
 
+August 10, 2021
+
+More progress!
+
+Need to fix the thread initialization and startup. Very close to time slicing
+
+    SeaBIOS (version rel-1.14.0-0-g155821a1990b-prebuilt.qemu.org)
+
+    iPXE v1.0.0-591-g7aee315
+    iPXE (http://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+07F91130+07F51130 CA00
+
+
+    Booting from ROM..
+    The Start
+    Booting
+    Setting up current RVMThread
+    Doing thread initialization
+    GETTHREAD ID
+    GETTHREAD PRIORITY HANDLE
+    MemoryManager: start=0x5060000 end=0x9060000 maxHeapSize=0x4000000
+    Setting up memory manager: bootrecord = 0x1000018
+    Setting up memory manager: bootThread = 0x266ce00
+    t1 t2: 0x99bacc8 0x10c5abec
+    cycles: 0x729ff24  min: 0x3952e34  max: 0x3952e34  loops:  81749
+    TSC cycle per second = 0x8f47eed0
+    TSC cycles per 1000 NS =  2403
+    Marking 0x0000000001000000 50331648
+    Marking 0x0000000004000000 16777216
+    MMAP ERRNO 0x5c00000  1048576 0
+    mmap succeeded at chunk 92  0x0000000005c00000 with len = 1048576
+    Initializing baseline compiler options to defaults
+    Initializing JNI for boot thread
+    MMAP ERRNO 0x6000000  1048576 0
+    mmap succeeded at chunk 96  0x0000000006000000 with len = 1048576
+    JNI initialized for boot thread
+    Fetching command-line arguments
+    ARG -1
+    Early stage processing of command line
+    Collector processing rest of boot options
+    Key: (I)mmortal (N)onmoving (D)iscontiguous (E)xtent (F)raction
+         HEAP_START 0x0000000001000000
+    AVAILABLE_START 0x0000000005c00000
+           boot IN  0x0000000001000000->0x0000000005bfffff E 0x0000000004c00000
+       immortal IND []
+           meta  ND [0x0000000006000000->0x00000000063fffff]
+            los  ND []
+         sanity  ND []
+     non-moving  ND []
+        sm-code  ND []
+        lg-code  ND []
+             rc  ND [0x0000000005c00000->0x0000000005ffffff]
+          rclos  ND []
+      AVAILABLE_END 0x00000000f0000000
+           HEAP_END 0x00000000f0000000
+    ================ MMTk Configuration ================
+    plan =
+    org.mmtk.plan.refcount.fullheap.RC
+    HEADER_MARK_BITS = true
+    ZERO_PAGES_ON_RELEASE = false
+    ====================================================
+    Done: Collector processing rest of boot options
+    Initializing bootstrap class loader:
+    Running various class initializers
+    running class initializer for org.jikesrvm.classloader.Atom$InternedStrings
+    invoking method < BootstrapCL, Lorg/jikesrvm/classloader/Atom$InternedStrings; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.lang.Runtime
+    invoking method < BootstrapCL, Ljava/lang/Runtime; >.<clinit> ()V
+    clinit method done
+    running class initializer for sun.misc.Unsafe
+    invoking method < BootstrapCL, Lsun/misc/Unsafe; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.lang.Character
+    invoking method < BootstrapCL, Ljava/lang/Character; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.lang.CharacterDataLatin1
+    invoking method < BootstrapCL, Ljava/lang/CharacterDataLatin1; >.<clinit> ()V
+    COPY 0x5c48918 0x34868e0  1024
+    clinit method done
+    running class initializer for java.lang.CharacterData00
+    MMAP ERRNO 0x6400000  1048576 0
+    mmap succeeded at chunk 100  0x0000000006400000 with len = 1048576
+    [Loaded [[[C]
+    [Loaded superclasses of [[[C]
+    invoking method < BootstrapCL, Ljava/lang/CharacterData00; >.<clinit> ()V
+    COPY 0x5c6fc18 0x34857b8  4096
+    COPY 0x641c028 0x34834f0  8832
+    COPY 0x5c5f018 0x34828f8  2992
+    clinit method done
+    running class initializer for java.lang.CharacterData01
+    invoking method < BootstrapCL, Ljava/lang/CharacterData01; >.<clinit> ()V
+    COPY 0x5c71018 0x3481780  4096
+    COPY 0x5c7a018 0x3481038  1792
+    clinit method done
+    running class initializer for java.lang.CharacterData02
+    invoking method < BootstrapCL, Ljava/lang/CharacterData02; >.<clinit> ()V
+    COPY 0x5c72418 0x347fd50  4096
+    clinit method done
+    running class initializer for java.lang.CharacterData0E
+    invoking method < BootstrapCL, Ljava/lang/CharacterData0E; >.<clinit> ()V
+    COPY 0x5c73818 0x347eb00  4096
+    clinit method done
+    running class initializer for java.lang.CharacterDataPrivateUse
+    has no clinit method
+    clinit method done
+    running class initializer for java.lang.CharacterDataUndefined
+    has no clinit method
+    clinit method done
+    running class initializer for java.lang.Throwable
+    invoking method < BootstrapCL, Lorg/jikesrvm/classlibrary/openjdk/replacements/java_lang_Throwable; >.<clinit> ()V
+    clinit method done
+    running class initializer for org.jikesrvm.classloader.TypeReferenceVector
+    invoking method < BootstrapCL, Lorg/jikesrvm/classloader/TypeReferenceVector; >.<clinit> ()V
+    clinit method done
+    running class initializer for org.jikesrvm.classloader.MethodVector
+    invoking method < BootstrapCL, Lorg/jikesrvm/classloader/MethodVector; >.<clinit> ()V
+    clinit method done
+    running class initializer for org.jikesrvm.classloader.FieldVector
+    invoking method < BootstrapCL, Lorg/jikesrvm/classloader/FieldVector; >.<clinit> ()V
+    clinit method done
+    Booting Lock
+    running class initializer for java.lang.Thread
+    invoking method < BootstrapCL, Ljava/lang/Thread; >.<clinit> ()V
+    clinit method done
+    Booting scheduler
+    Setting up boot thread
+    Create real boot thread
+    Boot thread 0x5c37598
+    MONITOR CREATE
+    MONITOR CREATE
+    MONITOR CREATE
+    MONITOR CREATE
+    MONITOR CREATE
+    MONITOR CREATE
+    MONITOR CREATE
+    MONITOR CREATE
+    MONITOR CREATE
+    STASH VMTHREAD 0x266ce00
+    boot thread at 0x266ce00
+    ip: 0x43cd9a0 sp: 0x6463028 esi: 0x5c46e18
+    sp0: 0x6463028 ip: 0x43cd9a0
+    fp: 0x6462fe8
+    rvmthread sp: 0x6463008 gpr: 0x5c87398
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR CREATE
+    MONITOR CREATE
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    Thread # 2 at 0x5c46e18
+    stack at 0x641f028 up to 0x6463028
+    registered mutator for  2
+    Finishing initializeJniEnv() for the thread
+    TimerThread slot:  2
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    Thread # 2 starting!
+    THREAD CREATE 0x5c46e18
+    MONITOR CREATE
+    ip: 0x43cd9a0 sp: 0x64a8028 esi: 0x5c47118
+    sp0: 0x64a8028 ip: 0x43cd9a0
+    fp: 0x64a7fe8
+    rvmthread sp: 0x64a8008 gpr: 0x5c87898
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR CREATE
+    MONITOR CREATE
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    Thread # 3 at 0x5c47118
+    stack at 0x6464028 up to 0x64a8028
+    registered mutator for  3
+    Finishing initializeJniEnv() for the thread
+    FinalizerThread slot:  3
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    Thread # 3 starting!
+    THREAD CREATE 0x5c47118
+    RVMThread booted
+    Booting DynamicLibrary
+    Jikes RVM: Warning: You have explicitly set java.ext.dirs; that will not do anything under Jikes RVM
+    initProperties DONE
+    System properties preinit
+    DynamicLibary setup done
+    running class initializer for java.lang.Thread
+    invoking method < BootstrapCL, Ljava/lang/Thread; >.<clinit> ()V
+    clinit method done
+    Enabling GC
+    Setting default thread count for MMTk to minimum of default thread count 1 and maximal thread count 2147483647 supported by current GC plan.
+    New default thread count value is 1
+    Setting actual thread count for MMTk to minimum of desired thread count 1 and maximal thread count 2147483647 supported by current GC plan.
+    New actual thread count is 1
+    New heavy cond lock: CollectorContextGroup
+    MONITOR CREATE
+    ip: 0x43cd9a0 sp: 0x64c0028 esi: 0x5c47418
+    sp0: 0x64c0028 ip: 0x43cd9a0
+    fp: 0x64bffe8
+    rvmthread sp: 0x64c0008 gpr: 0x5c97118
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR CREATE
+    MONITOR CREATE
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    Thread # 4 at 0x5c47418
+    stack at 0x64a9028 up to 0x64c0028
+    registered mutator for  4
+    Finishing initializeJniEnv() for the thread
+    org.mmtk.plan.refcount.fullheap.RCCollector [0] slot:  4
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    Thread # 4 starting!
+    THREAD CREATE 0x5c47418
+    init group done
+    worker threads created
+    ip: 0x43cd9a0 sp: 0x64d8028 esi: 0x5c47718
+    sp0: 0x64d8028 ip: 0x43cd9a0
+    fp: 0x64d7fe8
+    rvmthread sp: 0x64d8008 gpr: 0x5c97898
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR CREATE
+    MONITOR CREATE
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    Thread # 5 at 0x5c47718
+    stack at 0x64c1028 up to 0x64d8028
+    registered mutator for  5
+    Finishing initializeJniEnv() for the thread
+    org.mmtk.plan.ControllerCollectorContext [1] slot:  5
+    New heavy cond lock: CollectorControlLock
+    MONITOR CREATE
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    Thread # 5 starting!
+    THREAD CREATE 0x5c47718
+    control thread created
+    running class initializer for java.util.WeakHashMap
+    invoking method < BootstrapCL, Ljava/util/WeakHashMap; >.<clinit> ()V
+    clinit method done
+    running class initializer for sun.misc.Version
+    invoking method < BootstrapCL, Lsun/misc/Version; >.<clinit> ()V
+    clinit method done
+    running class initializer for sun.misc.VM
+    invoking method < BootstrapCL, Lsun/misc/VM; >.<clinit> ()V
+    clinit method done
+    running class initializer for sun.misc.SharedSecrets
+    invoking method < BootstrapCL, Lsun/misc/SharedSecrets; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.io.Console
+    invoking method < BootstrapCL, Ljava/io/Console; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.util.concurrent.atomic.AtomicInteger
+    invoking method < BootstrapCL, Ljava/util/concurrent/atomic/AtomicInteger; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.io.FileDescriptor
+    invoking method < BootstrapCL, Ljava/io/FileDescriptor; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.io.FileInputStream
+    invoking method < BootstrapCL, Ljava/io/FileInputStream; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.io.FileOutputStream
+    invoking method < BootstrapCL, Ljava/io/FileOutputStream; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.util.Collections
+    invoking method < BootstrapCL, Ljava/util/Collections; >.<clinit> ()V
+    clinit method done
+    running class initializer for sun.reflect.Reflection
+    invoking method < BootstrapCL, Lsun/reflect/Reflection; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.lang.reflect.Proxy
+    invoking method < BootstrapCL, Ljava/lang/reflect/Proxy; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.util.concurrent.atomic.AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl
+    invoking method < BootstrapCL, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.io.BufferedInputStream
+    invoking method < BootstrapCL, Ljava/io/BufferedInputStream; >.<clinit> ()V
+    Returning caller class class java.io.BufferedInputStream for stack:
+    Dumping stack for Thread # 1
+    MONITOR ENTER 0x0
+    -- Stack --
+    (0x26874e8  4258)   at [0x26874e8, 0x42eb70d] Lorg/jikesrvm/classlibrary/openjdk/replacements/sun_reflect_Reflection; getCallerClass(I)Ljava/lang/Class; at line  86 at bytecode index  76
+    (0x2687560  12862)   at [0x2687560, 0x42eba3d] Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl; <init>(Ljava/lang/Class;Ljava/lang/Class;Ljava/ld
+    (0x26875c8  7279)   at [0x26875c8, 0x5ca4902] Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater; newUpdater(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/String;)Ljava/util/concur5
+    (0x2687608  15304)   at [0x2687608, 0x44477cb] Ljava/io/BufferedInputStream; <clinit>()V at line  52 at bytecode index  14 at machine code offset 0x6a
+    (0x2687668  14632)   at [0x2687668, 0x44480a1] Lorg/jikesrvm/VM; runClassInitializer(Ljava/lang/String;)V at line  817 at bytecode index  184 at machine code offset 0x373
+    (0x26876b8  14630)   at [0x26876b8, 0x4448875] Lorg/jikesrvm/VM; finishBooting()V at line  457 at bytecode index  508 at machine code offset 0x711
+    (0x26876e8  14629)   at [0x26876e8, 0x1001c3] Lorg/jikesrvm/VM; boot()V at line  187 at bytecode index  124 at machine code offset 0x185
+    Bogus looking frame pointer: 0x0 end of stack dump
+    MONITOR EXIT 0x0
+    clinit method done
+    running class initializer for java.nio.DirectByteBuffer
+    invoking method < BootstrapCL, Ljava/nio/DirectByteBuffer; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.nio.Bits$1
+    has no clinit method
+    clinit method done
+    running class initializer for java.nio.Bits
+    invoking method < BootstrapCL, Ljava/nio/Bits; >.<clinit> ()V
+    clinit method done
+    running class initializer for sun.nio.cs.StreamEncoder
+    invoking method < BootstrapCL, Lsun/nio/cs/StreamEncoder; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.nio.charset.Charset
+    invoking method < BootstrapCL, Ljava/nio/charset/Charset; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.lang.Shutdown
+    invoking method < BootstrapCL, Ljava/lang/Shutdown; >.<clinit> ()V
+    [Loaded [Ljava/lang/Runnable;]
+    [Loaded superclasses of [Ljava/lang/Runnable;]
+    clinit method done
+    initializing standard streams
+    running class initializer for java.io.FileSystem
+    invoking method < BootstrapCL, Ljava/io/FileSystem; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.lang.String
+    invoking method < BootstrapCL, Ljava/lang/String; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.net.URL
+    invoking method < BootstrapCL, Ljava/net/URL; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.net.URLClassLoader
+    invoking method < BootstrapCL, Ljava/net/URLClassLoader; >.<clinit> ()V
+    [Loaded org.jikesrvm.classloader.ReflectionBase$$Reflect5766]
+    [Preparing org.jikesrvm.classloader.ReflectionBase$$Reflect5766]
+    [Initializing org.jikesrvm.classloader.ReflectionBase$$Reflect5766]
+    [Initialized org.jikesrvm.classloader.ReflectionBase$$Reflect5766]
+    clinit method done
+    running class initializer for sun.misc.URLClassPath
+    invoking method < BootstrapCL, Lsun/misc/URLClassPath; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.net.URLConnection
+    invoking method < BootstrapCL, Ljava/net/URLConnection; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.nio.charset.CoderResult
+    invoking method < BootstrapCL, Ljava/nio/charset/CoderResult; >.<clinit> ()V
+    clinit method done
+    Running late class initializers
+    running class initializer for java.lang.Math
+    invoking method < BootstrapCL, Ljava/lang/Math; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.util.TreeMap
+    has no clinit method
+    clinit method done
+    running class initializer for java.util.BitSet
+    invoking method < BootstrapCL, Ljava/util/BitSet; >.<clinit> ()V
+    [Initializing java.io.ObjectStreamField]
+    [Initialized java.io.ObjectStreamField]
+    clinit method done
+    running class initializer for org.jikesrvm.classloader.RVMAnnotation
+    invoking method < BootstrapCL, Lorg/jikesrvm/classloader/RVMAnnotation; >.<clinit> ()V
+    clinit method done
+    running class initializer for java.nio.charset.Charset
+    invoking method < BootstrapCL, Ljava/nio/charset/Charset; >.<clinit> ()V
+    clinit method done
+    running class initializer for sun.nio.cs.StandardCharsets
+    invoking method < BootstrapCL, Lsun/nio/cs/StandardCharsets; >.<clinit> ()V
+    clinit method done
+    running class initializer for sun.nio.cs.Surrogate$Parser
+    invoking method < BootstrapCL, Lsun/nio/cs/Surrogate$Parser; >.<clinit> ()V
+    clinit method done
+    running class initializer for sun.nio.cs.Surrogate$Generator
+    invoking method < BootstrapCL, Lsun/nio/cs/Surrogate$Generator; >.<clinit> ()V
+    clinit method done
+    running class initializer for sun.nio.cs.Surrogate
+    invoking method < BootstrapCL, Lsun/nio/cs/Surrogate; >.<clinit> ()V
+    clinit method done
+    VM is now fully booted
+    Initializing runtime compiler
+    Late stage processing of command line
+    [VM booted]
+    contextRegister offset 0xb0
+    gprs offset 0xfffffffffffffff8
+    sp offset 0x170
+    Max CPUID:  13
+    Vendor ID: AuthenticAMD
+    CPUID 1: 0x00000663 0x00000800 0x80002001 0x078bfbfd
+    Extended CPUID 0: 0x8000000a
+    Extended CPUID 1 EAX: 0x00000663
+    Processor Brand: QEMU Virtual CPU version 2.5+
+    CPUID:
+    FPU DE PSE TSC MSR PAE MCE CX8 APIC SEP MTRR PGE MCA CMOV PAT PSE36 CLFSH MMX FXSR SSE SSE2 SSE3 CMPXCHG16B SYSCALL64 EDB IA64
+    PCI Bus
+    Bus 0 Device 0 Vendor ID 0xffff8086 Device ID 0x00001237
+    Class  6 SubClass 0
+    Bus 0 Device  1 Vendor ID 0xffff8086 Device ID 0x00007000
+    Class  6 SubClass  1
+    Bus 0 Device  2 Vendor ID 0x00001234 Device ID 0x00001111
+    Class  3 SubClass 0
+    Bus 0 Device  3 Vendor ID 0xffff8086 Device ID 0x00001229
+    Class  2 SubClass 0
+    Wait for gate to go active %
+    t2: 0xfff2e5fe
+    cycles: 0xffffffff000d1a01  loops:  121342
+    APIC frequency = 0x83040a
+    APIC ver: 20 lvts: 5 id: 0
+    output stream: 0x5ce4370
+    lookup2: UTF-8
+    fastcharset.lookup utf-8
+    cln UTF_8
+    FREE 0x5ce43e8
+    print stream: 0x5cee698
+    scheduler
+    roundrobin stack top: 0x5c4ab08
+    idt
+    apic
+    ioapic
+    IOAPIC id 0 ver 32 max 23
+    bar0: fe000008
+    bar1: c001
+    bar2: feba0000
+    bar3: 0
+    bar4: 0
+    bar5: 0
+    Interrupt pin 1 line 11
+    class 2 subclass 0 Interface 0
+    Subsystem Vendor ffff8086 id 40
+    status 290 command 107
+    address len:  6  64
+    Ethernet Address: 0x00005452:0x00001200:0x00005634
+    MMAP ERRNO 0x5d00000  1048576 0
+    mmap succeeded at chunk 93  0x0000000005d00000 with len = 1048576
+    rfd 0: 5cf4118: 0 5cf4818 0 5f20000
+    results address: 0x05ceead0
+    udelay: 0x82f93bec 0x9150f1e0
+    status: 0x0000782d 0x00003000
+    phy ID = 0x015402a8
+    Get cmd block: 0x5cfc410 0x05ce5898  255
+    config 0 = 0x00000016
+    config  1 = 0x00000008
+    config  2 = 0x00000000
+    config  3 = 0x00000001
+    config  4 = 0x00000000
+    config  5 = 0x00000000
+    config  6 = 0x00000036
+    config  7 = 0x00000007
+    config  8 = 0x00000001
+    config  9 = 0x00000000
+    config  10 = 0x00000026
+    config  11 = 0x00000000
+    config  12 = 0x00000061
+    config  13 = 0x00000000
+    config  14 = 0x00000000
+    config  15 = 0xffffffc8
+    config  16 = 0x00000000
+    config  17 = 0x00000000
+    config  18 = 0xfffffff3
+    config  19 = 0xffffff80
+    config  20 = 0x0000003f
+    config  21 = 0x00000005
+    Get cmd block: 0x5cfc448 0x05ce58f8  254
+    IA ADDRESS:  0x00000052 0x00000054 0x00000000 0x00000012 0x00000034 0x00000056
+    Idle Thread
+    ip: 0x43cd9a0 sp: 0x64f3028 esi: 0x5cad718
+    sp0: 0x64f3028 ip: 0x43cd9a0
+    fp: 0x64f2fe8
+    rvmthread sp: 0x64f3008 gpr: 0x5ce64d8
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR CREATE
+    MONITOR CREATE
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    Thread # 6 at 0x5cad718
+    stack at 0x64f2028 up to 0x64f3028
+    registered mutator for  6
+    Finishing initializeJniEnv() for the thread
+    IdleThread slot:  6
+    idle thread: 0x5cad718
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    Thread # 6 starting!
+    THREAD CREATE 0x5cad718
+    CURRENT TIME MILLIS
+    Creating main thread
+    Constructing mainThread
+    System out printout!
+    Boot sequence completed; finishing boot thread
+    in terminate() for Thread # 1
+    doing accounting...
+    MONITOR ENTER 0x0
+    active =  5, daemons =  5
+    MONITOR EXIT 0x0
+    done with accounting.
+    making joinable...
+    Thread # 1 is joinable.
+    making joinable...
+    returning cached lock...
+    adding to aboutToTerminate...
+    MONITOR ENTER 0x0
+    MONITOR BROADCAST 0x0
+    MONITOR EXIT 0x0
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    MONITOR ENTER 0x0
+    MONITOR EXIT 0x0
+    acquireCount for my monitor:  2
+    timer ticks: 0x0
+    yieldpoints taken: 0x0
+    yieldpoints taken fully: 0x0
+    finishing thread termination...
+    int48/yield ^^ 0x266ce00->0x5cad718
+    next thread sp: 0x64f3008 current sp: 0x2687638
+    QEMU 6.0.0 monitor - type 'help' for more information
+    (qemu)
+
 April 23, 2021
 
 We are booting the JOE image! This is a big step.
