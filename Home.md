@@ -1,5 +1,9 @@
 # What' Happening
 
+August 16, 2021
+
+Fixing the @InterruptHandler annotation needed for the interrupt handling. Working through the ripples that it is causing.
+
 August 10, 2021
 
 More progress!
