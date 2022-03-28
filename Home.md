@@ -1,10 +1,14 @@
 # What' Happening
 
-August 16, 2021
+## March 28, 2022
+
+Working on running the tests. Now fixing on running GC cycle.
+
+## August 16, 2021
 
 Fixing the @InterruptHandler annotation needed for the interrupt handling. Working through the ripples that it is causing.
 
-August 10, 2021
+## August 10, 2021
 
 More progress!
 
@@ -531,7 +535,7 @@ Need to fix the thread initialization and startup. Very close to time slicing
     QEMU 6.0.0 monitor - type 'help' for more information
     (qemu)
 
-April 23, 2021
+## April 23, 2021
 
 We are booting the JOE image! This is a big step.
 
@@ -592,15 +596,15 @@ We are booting the JOE image! This is a big step.
     QEMU 5.2.0 monitor - type 'help' for more information
 
 
-April 18, 2021
+## April 18, 2021
 
 Was working on fixing how Classpath was compiled and built but came to the realization that the project needed to resync with the latest JikesRVM release and transition over to OpenJDK6. This is happening here: [New JOE](https://github.com/joekoolade/JikesRVM). Current state of this is it can build a non-working boot image. This will only work on a Mac OSX machine (will get to building from linux later). I will be developing and working in this new forked repo until I get JOE running the Dining Philosophers again. Then I will transition that new code into the JOE repo.
 
-January 26, 2021
+## January 26, 2021
 
 Finally got the Trace class added. Still have not found my bug happening first garbage collection. But from the tracing, the issue is not with the interrupts. Will probably start adding traces to the GC next.
 
-January 3, 2021
+## January 3, 2021
 
 Crash is happening in `CharsetEncoder.encode(Ljava/nio/CharBuffer;)Ljava/nio/ByteBuffer;`
 
@@ -633,7 +637,7 @@ Crash is happening in `CharsetEncoder.encode(Ljava/nio/CharBuffer;)Ljava/nio/Byt
         048b0f98: RVMThread.startoff()V
         048b0fd8: fffffffd
 
-First GC cycle works but thread crashes shortly after.
+## First GC cycle works but thread crashes shortly after.
 
         Confucius: Picking up fork 4
         Confucius: Picking up fork 0  [POLL] rc: Triggering collection
