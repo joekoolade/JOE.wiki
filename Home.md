@@ -1,5 +1,107 @@
 # What' Happening
 
+## March 29, 2022
+
+Getting closer. Looks like it is stuck in the scan stack frame loop.
+
+        RExecute SimplePhase(set-collection-kind) as Global...
+        Execute SimplePhase(initiate) as Global...
+        Collection 1:        reserved = 4 MB (1030 pgs)      used = 4 MB (1030 pgs)      total = 16 MB (4096 pgs)
+          Before Collection: used = 4.02 Mb = boot 0.00 Mb + immortal 0.00 Mb + meta 0.03 Mb + los 0.00 Mb + sanity 0.00 Mb + non-moving 0.00 Mb + sm-code 0.00 Mb + lg-code 0.00 Mb + rc 1.40 Mb + rclos 2.58 Mb
+                             used = 1030 pgs = boot 0 pgs + immortal 0 pgs + meta 8 pgs + los 0 pgs + sanity 0 pgs + non-moving 0 pgs + sm-code 0 pgs + lg-code 0 pgs + rc 359 pgs + rclos 663 pgs
+        Key: (I)mmortal (N)onmoving (D)iscontiguous (E)xtent (F)raction
+             HEAP_START 0x0000000001000000
+        AVAILABLE_START 0x0000000005c00000
+               boot IN  0x0000000001000000->0x0000000005bfffff E 0x0000000004c00000
+           immortal IND []
+               meta  ND [0x0000000006000000->0x00000000063fffff]
+                los  ND []
+             sanity  ND []
+         non-moving  ND []
+            sm-code  ND []
+            lg-code  ND []
+                 rc  ND [0x0000000005c00000->0x0000000005ffffff]
+              rclos  ND [0x0000000006400000->0x00000000067fffff]
+          AVAILABLE_END 0x00000000f0000000
+               HEAP_END 0x00000000f0000000
+        Execute SimplePhase(prepare) as Mutator...
+        Execute SimplePhase(prepare) as Global...
+        Execute SimplePhase(prepare) as Collector...
+        Execute SimplePhase(prepare-stacks) as Mutator...
+        Execute SimplePhase(prepare-stacks) as Global...
+        Execute SimplePhase(stacks) as Collector...
+        scanning  10
+        --- Start Of Stack Scan ---
+
+        Thread #10
+           topFrame = 0x0000000000000000
+                 ip = 0x000000000428ceba
+                 fp = 0x000000000660bd68
+          registers.ip = 0x000000000428ceba
+        Thread  4 at fp = 0x660bd68
+
+        --- METHOD (BASELINE) Lorg/jikesrvm/scheduler/RoundRobin;.schedule ()V
+        --- fp = 0x000000000660bd68     code base = 0x000000000428cda0     code offset = 0x000000000000011a
+             line number = 43
+         10 0x660bd68 Lorg/jikesrvm/scheduler/RoundRobin;.schedule()V
+        RThread  4 at fp = 0x660bd98
+
+        --- METHOD (BASELINE) Lorg/jikesrvm/scheduler/RVMThread;.yieldNoHandshake ()V
+        --- fp = 0x000000000660bd98     code base = 0x00000000043addc8     code offset = 0x0000000000000053
+             line number = 3456
+         10 0x660bd98 Lorg/jikesrvm/scheduler/RVMThread;.yieldNoHandshake()V
+        Thread  4 at fp = 0x660be10
+
+        --- METHOD (BASELINE) Lorg/jikesrvm/scheduler/RVMThread;.waitImpl (Ljava/lang/Object;ZJ)V
+        --- fp = 0x000000000660be10     code base = 0x00000000040eca28     code offset = 0x00000000000004d3
+             line number = 3573
+         10 0x660be10 Lorg/jikesrvm/scheduler/RVMThread;.waitImpl(Ljava/lang/Object;ZJ)V
+        Thread  4 at fp = 0x660be68
+
+        --- METHOD (BASELINE) Lorg/jikesrvm/scheduler/RVMThread;.wait (Ljava/lang/Object;)V
+        --- fp = 0x000000000660be68     code base = 0x00000000043ad958     code offset = 0x0000000000000050
+             line number = 3629
+         10 0x660be68 Lorg/jikesrvm/scheduler/RVMThread;.wait(Ljava/lang/Object;)V
+        Thread  4 at fp = 0x660bea0
+
+        --- METHOD (BASELINE) Ljava/lang/Object;.wait ()V
+        --- fp = 0x000000000660bea0     code base = 0x000000000442cce8     code offset = 0x0000000000000030
+             line number = 518
+         10 0x660bea0 Ljava/lang/Object;.wait()V
+        Thread  4 at fp = 0x660bee8
+
+        --- METHOD (BASELINE) Lorg/jam/net/InetProtocolProcessor;.processPackets ()V
+        R--- fp = 0x000000000660bee8     code base = 0x00000000042b4fd8     code offset = 0x0000000000000082
+             line number = 43
+         10 0x660bee8 Lorg/jam/net/InetProtocolProcessor;.processPackets()V
+        Thread  4 at fp = 0x660bf20
+
+        --- METHOD (BASELINE) Lorg/jam/net/InetProtocolProcessor;.run ()V
+        --- fp = 0x000000000660bf20     code base = 0x00000000042b4ee0     code offset = 0x000000000000003a
+             line number = 28
+         10 0x660bf20 Lorg/jam/net/InetProtocolProcessor;.run()V
+        Thread  4 at fp = 0x660bf58
+
+        --- METHOD (BASELINE) Ljava/lang/Thread;.run ()V
+        --- fp = 0x000000000660bf58     code base = 0x00000000040a5e68     code offset = 0x0000000000000074
+             line number = 695
+         10 0x660bf58 Ljava/lang/Thread;.run()V
+        Thread  4 at fp = 0x660bfa8
+
+        --- METHOD (BASELINE) Lorg/jikesrvm/scheduler/RVMThread;.run ()V
+        --- fp = 0x000000000660bfa8     code base = 0x000000000435bca0     code offset = 0x00000000000000f8
+             line number = 2844
+         10 0x660bfa8 Lorg/jikesrvm/scheduler/RVMThread;.run()V
+        Thread  4 at fp = 0x660bfe8
+
+        --- METHOD (BASELINE) Lorg/jikesrvm/scheduler/RVMThread;.startoff ()V
+        --- fp = 0x000000000660bfe8     code base = 0x00000000043ae560     code offset = 0x0000000000000159
+             line number = 2903
+         10 0x660bfe8 Lorg/jikesrvm/scheduler/RVMThread;.startoff()V
+        Thread  4 at fp = 0x0
+        QEMU 6.1.0 monitor - type 'help' for more information
+        (qemu) quit
+
 ## March 28, 2022
 
 Working on running the tests. Now fixing on running GC cycle.
