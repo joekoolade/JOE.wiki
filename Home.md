@@ -1,5 +1,86 @@
 # What' Happening
 
+## April 9, 2022
+
+Made it through a garbage collection cycle but stuck in the blockForGC()
+
+    Thread # 4 deferring yield!
+    Execute SimplePhase(closure) as Global...
+    Execute SimplePhase(closure) as Collector...
+    Thread  4:     Processing GC in parallel
+    Thread # 4 deferring yield!
+    Thread  4:     processing gray objects
+    Thread # 4 deferring yield!
+    Execute SimplePhase(old-root) as Global...
+    Execute SimplePhase(old-root) as Collector...
+    Execute SimplePhase(new-root) as Global...
+    Execute SimplePhase(new-root) as Collector...
+    Thread # 4 deferring yield!
+    Execute SimplePhase(mods) as Mutator...
+    Thread # 4 deferring yield!
+    RExecute SimplePhase(mods) as Global...
+    Execute SimplePhase(mods) as Collector...
+    Thread # 4 deferring yield!
+    RThread # 4 deferring yield!
+    RThread # 4 deferring yield!
+    RThread # 4 deferring yield!
+    Execute SimplePhase(decs) as MutThread # 4 deferring yield!
+    ator...
+    Execute SimplePhase(decs) as Global...
+    Execute SimplePhase(decs) as Collector...
+    Thread # 4 deferring yield!
+    RExecute SimplePhase(closure-bt) as Global...
+    Execute SimplePhase(closure-bt) as Collector...
+    Execute SimplePhase(release) as Mutator...
+    Thread # 4 deferring yield!
+    Execute SimplePhase(release) as Collector...
+    Execute SimplePhase(release) as Global...
+    Thread # 4 deferring yield!
+    Execute SimplePhase(complete) as Collector...
+    Execute SimplePhase(complete) as Global...
+    Thread # 4 deferring yield!
+       After Collection: used = 3.68 Mb = boot 0.00 Mb + immortal 0.00 Mb + meta 0.00 Mb + los 0.00 Mb + sanity 0.00 Mb + non-moving 0.00 Mb + sm-code 0.00 Mb + lg-code 0.00 Mb + rc 1.22 Mb + rclos 2.46 Mb
+                         used = 944 pgs = boot 0 pgs + immortal 0 pgs + meta 1 pgs + los 0 pgs + sanity 0 pgs + non-moving 0 pgs + sm-code 0 pgs + lg-code 0 pgs + rc 313 pgs + rclos 630Thread # 4 deferring yield!
+     pgs
+    Key: (I)mmortal (N)onmoving (D)iscontiguous (E)xtent (F)raction
+         HEAP_START 0x0000000001000000
+    AVAILABLE_START 0x0000000005c00000
+           boot IN  0x0000000001000000->0x0000000005bfffff E 0x000000000Thread # 4 deferring yield!
+    4c00000
+       immortal IND []
+           meta  ND [0x0000000006000000->0x00000000063fffff]
+            los  ND []
+         sanity  ND []
+     non-moving  ND []
+        sm-code  ND []
+        lg-code  ND []
+             rc  ND [0x0000000005c00000->0x0000000005ffffff]
+          rclos  ND [0x0000000006400000->0x00000000067fffff]
+    Thread # 4 deferring yield!
+    R  AVAILABLE_END 0x00000000f0000000
+           HEAP_END 0x00000000f0000000
+                         reserved = 3 MB (944 pgs)      used = 3 MB (944 pgs)      total = 16 MB (4096 pgs)
+        Collection time: 160.11 ms
+    [STWController: Worker threads complete!]
+    [STWController: Resuming mutators...]
+    Thread # 5 is requesting that thread # 10 unblocks.
+    Thread # 5 is done requesting that thread # 10 unblocks.
+    Thread # 5 is requesting that thread # 3 unblocks.
+    Thread # 5 is done requesting that thread # 3 unblocks.
+    Thread # 5 is requesting that thread # 7 unblocks.
+    Thread # 5 is done requesting that thread # 7 unblocks.
+    Thread # 5 is requesting that thread # 8 unblocks.
+    Thread # 5 is done requesting that thread # 8 unblocks.
+    Thread # 5 is requesting that thread # 9 unblocks.
+    Thread # 5 is done requesting that thread # 9 unblocks.
+    Thread # 5 is requesting that thread # 1 unblocks.
+    Thread # 5 is done requesting that thread # 1 unblocks.
+    Thread # 5 is requesting that thread # 11 unblocks.
+    Thread # 5 is done requesting that thread # 11 unblocks.
+    [STWController: Waiting for request...]
+    QEMU 6.1.0 monitor - type 'help' for more information
+    (qemu) pmemsave 0 0x8000000 jam.dmp
+
 ## March 29, 2022
 
 Getting closer. Looks like it is stuck in the scan stack frame loop.
