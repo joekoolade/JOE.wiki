@@ -1,5 +1,318 @@
 # What' Happening
 
+## August 26, 2024
+
+Still actively working on this. I am trying to get the a dig program from the Dnsjava library to load. Right now is looks like there is an issue with one of the reflection classes.
+
+		Provider new cap:java.security.Provider$EngineDescription@1944554 type:MessageDigest class:null
+		EngineDesc MessageDigest consParam null
+		Found path bootstrap sun/security/provider/SHA.class
+		Found path bootstrap sun/security/provider/DigestBase.class
+		Provider implClass class sun.security.provider.SHA
+		Provider con name sun.security.provider.SHA
+		Found path bootstrap sun/reflect/ReflectionFactory.class
+		Provider exc: null
+		java.lang.NullPointerException
+		MD alg SHA
+		Provider new cap:java.security.Provider$EngineDescription@1944554 type:MessageDigest class:null
+		EngineDesc MessageDigest consParam null
+		Provider implClass class sun.security.provider.SHA
+		Provider con name sun.security.provider.SHA
+		Provider exc: null
+		java.lang.NullPointerException
+		Found path bootstrap sun/security/jca/ProviderList$ServiceList.class
+		mmap succeeded at chunk 206  0x000000000ce00000 with len = 1048576
+		Found path bootstrap sun/security/jca/ProviderList$ServiceList$1.class
+		ProviderConfig: Loading provider: sun.security.rsa.SunRsaSign
+		Found path bootstrap sun/security/rsa/SunRsaSign.class
+		Found path bootstrap sun/security/rsa/SunRsaSignEntries.class
+		Provider: Set SunRsaSign provider property [KeyFactory.RSA/sun.security.rsa.RSAKeyFactory]
+		Provider: Set SunRsaSign provider property [KeyPairGenerator.RSA/sun.security.rsa.RSAKeyPairGenerator]
+		Provider: Set SunRsaSign provider property [Signature.MD2withRSA/sun.security.rsa.RSASignature$MD2withRSA]
+		Provider: Set SunRsaSign provider property [Signature.MD5withRSA/sun.security.rsa.RSASignature$MD5withRSA]
+		Provider: Set SunRsaSign provider property [Signature.SHA1withRSA/sun.security.rsa.RSASignature$SHA1withRSA]
+		Provider: Set SunRsaSign provider property [Signature.SHA256withRSA/sun.security.rsa.RSASignature$SHA256withRSA]
+		Provider: Set SunRsaSign provider property [Signature.SHA384withRSA/sun.security.rsa.RSASignature$SHA384withRSA]
+		Provider: Set SunRsaSign provider property [Signature.SHA512withRSA/sun.security.rsa.RSASignature$SHA512withRSA]
+		Provider: Set SunRsaSign provider property [Signature.MD2withRSA SupportedKeyClasses/java.security.interfaces.RSAPublicKey|java.security.interfaces.RSAPrivateKey]
+		Provider: Set SunRsaSign provider property [Signature.MD5withRSA SupportedKeyClasses/java.security.interfaces.RSAPublicKey|java.security.interfaces.RSAPrivateKey]
+		Provider: Set SunRsaSign provider property [Signature.SHA1withRSA SupportedKeyClasses/java.security.interfaces.RSAPublicKey|java.security.interfaces.RSAPrivateKey]
+		Provider: Set SunRsaSign provider property [Signature.SHA256withRSA SupportedKeyClasses/java.security.interfaces.RSAPublicKey|java.security.interfaces.RSAPrivateKey]
+		Provider: Set SunRsaSign provider property [Signature.SHA384withRSA SupportedKeyClasses/java.security.interfaces.RSAPublicKey|java.security.interfaces.RSAPrivateKey]
+		Provider: Set SunRsaSign provider property [Signature.SHA512withRSA SupportedKeyClasses/java.security.interfaces.RSAPublicKey|java.security.interfaces.RSAPrivateKey]
+		Provider: Set SunRsaSign provider property [Alg.Alias.KeyFactory.1.2.840.113549.1.1/RSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.KeyFactory.OID.1.2.840.113549.1.1/RSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.KeyPairGenerator.1.2.840.113549.1.1/RSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.KeyPairGenerator.OID.1.2.840.113549.1.1/RSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.Signature.1.2.840.113549.1.1.2/MD2withRSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.Signature.OID.1.2.840.113549.1.1.2/MD2withRSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.Signature.1.2.840.113549.1.1.4/MD5withRSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.Signature.OID.1.2.840.113549.1.1.4/MD5withRSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.Signature.1.2.840.113549.1.1.5/SHA1withRSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.Signature.OID.1.2.840.113549.1.1.5/SHA1withRSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.Signature.1.3.14.3.2.29/SHA1withRSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.Signature.1.2.840.113549.1.1.11/SHA256withRSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.Signature.OID.1.2.840.113549.1.1.11/SHA256withRSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.Signature.1.2.840.113549.1.1.12/SHA384withRSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.Signature.OID.1.2.840.113549.1.1.12/SHA384withRSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.Signature.1.2.840.113549.1.1.13/SHA512withRSA]
+		Provider: Set SunRsaSign provider property [Alg.Alias.Signature.OID.1.2.840.113549.1.1.13/SHA512withRSA]
+		ProviderConfig: Loaded provider SunRsaSign version 1.7
+		ProviderConfig: Loading provider: com.sun.net.ssl.internal.ssl.Provider
+		Found path bootstrap com/sun/net/ssl/internal/ssl/Provider.class
+		Found path bootstrap sun/security/ssl/SunJSSE.class
+		Found path bootstrap sun/security/ssl/SunJSSE$1.class
+		Provider: Set SunJSSE provider property [KeyFactory.RSA/sun.security.rsa.RSAKeyFactory]
+		Provider: Set SunJSSE provider property [Alg.Alias.KeyFactory.1.2.840.113549.1.1/RSA]
+		Provider: Set SunJSSE provider property [Alg.Alias.KeyFactory.OID.1.2.840.113549.1.1/RSA]
+		Provider: Set SunJSSE provider property [KeyPairGenerator.RSA/sun.security.rsa.RSAKeyPairGenerator]
+		Provider: Set SunJSSE provider property [Alg.Alias.KeyPairGenerator.1.2.840.113549.1.1/RSA]
+		Provider: Set SunJSSE provider property [Alg.Alias.KeyPairGenerator.OID.1.2.840.113549.1.1/RSA]
+		Provider: Set SunJSSE provider property [Signature.MD2withRSA/sun.security.rsa.RSASignature$MD2withRSA]
+		Provider: Set SunJSSE provider property [Alg.Alias.Signature.1.2.840.113549.1.1.2/MD2withRSA]
+		Provider: Set SunJSSE provider property [Alg.Alias.Signature.OID.1.2.840.113549.1.1.2/MD2withRSA]
+		Provider: Set SunJSSE provider property [Signature.MD5withRSA/sun.security.rsa.RSASignature$MD5withRSA]
+		Provider: Set SunJSSE provider property [Alg.Alias.Signature.1.2.840.113549.1.1.4/MD5withRSA]
+		Provider: Set SunJSSE provider property [Alg.Alias.Signature.OID.1.2.840.113549.1.1.4/MD5withRSA]
+		Provider: Set SunJSSE provider property [Signature.SHA1withRSA/sun.security.rsa.RSASignature$SHA1withRSA]
+		Provider: Set SunJSSE provider property [Alg.Alias.Signature.1.2.840.113549.1.1.5/SHA1withRSA]
+		Provider: Set SunJSSE provider property [Alg.Alias.Signature.OID.1.2.840.113549.1.1.5/SHA1withRSA]
+		Provider: Set SunJSSE provider property [Alg.Alias.Signature.1.3.14.3.2.29/SHA1withRSA]
+		Provider: Set SunJSSE provider property [Alg.Alias.Signature.OID.1.3.14.3.2.29/SHA1withRSA]
+		Provider: Set SunJSSE provider property [Signature.MD5andSHA1withRSA/sun.security.ssl.RSASignature]
+		Provider: Set SunJSSE provider property [KeyManagerFactory.SunX509/sun.security.ssl.KeyManagerFactoryImpl$SunX509]
+		Provider: Set SunJSSE provider property [KeyManagerFactory.NewSunX509/sun.security.ssl.KeyManagerFactoryImpl$X509]
+		Provider: Set SunJSSE provider property [Alg.Alias.KeyManagerFactory.PKIX/NewSunX509]
+		Provider: Set SunJSSE provider property [TrustManagerFactory.SunX509/sun.security.ssl.TrustManagerFactoryImpl$SimpleFactory]
+		Provider: Set SunJSSE provider property [TrustManagerFactory.PKIX/sun.security.ssl.TrustManagerFactoryImpl$PKIXFactory]
+		Provider: Set SunJSSE provider property [Alg.Alias.TrustManagerFactory.SunPKIX/PKIX]
+		Provider: Set SunJSSE provider property [Alg.Alias.TrustManagerFactory.X509/PKIX]
+		Provider: Set SunJSSE provider property [Alg.Alias.TrustManagerFactory.X.509/PKIX]
+		Provider: Set SunJSSE provider property [SSLContext.TLSv1/sun.security.ssl.SSLContextImpl$TLS10Context]
+		Provider: Set SunJSSE provider property [Alg.Alias.SSLContext.TLS/TLSv1]
+		Provider: Set SunJSSE provider property [Alg.Alias.SSLContext.SSL/TLSv1]
+		Provider: Set SunJSSE provider property [Alg.Alias.SSLContext.SSLv3/TLSv1]
+		Provider: Set SunJSSE provider property [SSLContext.TLSv1.1/sun.security.ssl.SSLContextImpl$TLS11Context]
+		Provider: Set SunJSSE provider property [SSLContext.TLSv1.2/sun.security.ssl.SSLContextImpl$TLS12Context]
+		Provider: Set SunJSSE provider property [SSLContext.Default/sun.security.ssl.SSLContextImpl$DefaultSSLContext]
+		Provider: Set SunJSSE provider property [KeyStore.PKCS12/sun.security.pkcs12.PKCS12KeyStore]
+		ProviderConfig: Loaded provider SunJSSE version 1.7
+		ProviderConfig: Loading provider: com.sun.crypto.provider.SunJCE
+		Found path bootstrap com/sun/crypto/provider/SunJCE$1.class
+		Provider: Set SunJCE provider property [Cipher.RSA/com.sun.crypto.provider.RSACipher]
+		Provider: Set SunJCE provider property [Cipher.RSA SupportedModes/ECB]
+		Provider: Set SunJCE provider property [Cipher.RSA SupportedPaddings/NOPADDING|PKCS1PADDING|OAEPWITHMD5ANDMGF1PADDING|OAEPWITHSHA1ANDMGF1PADDING|OAEPWITHSHA-1ANDMGF1PADDING|OAEPWITHSHA-256ANDMGF1PADDING|OAEPWITHSHA-384ANDMGF1PADDING|OAEPWITHSHA-512ANDMGF1PADDING]
+		Provider: Set SunJCE provider property [Cipher.RSA SupportedKeyClasses/java.security.interfaces.RSAPublicKey|java.security.interfaces.RSAPrivateKey]
+		Provider: Set SunJCE provider property [Cipher.DES/com.sun.crypto.provider.DESCipher]
+		Provider: Set SunJCE provider property [Cipher.DES SupportedModes/ECB|CBC|PCBC|CTR|CTS|CFB|OFB|CFB8|CFB16|CFB24|CFB32|CFB40|CFB48|CFB56|CFB64|OFB8|OFB16|OFB24|OFB32|OFB40|OFB48|OFB56|OFB64]
+		Provider: Set SunJCE provider property [Cipher.DES SupportedPaddings/NOPADDING|PKCS5PADDING|ISO10126PADDING]
+		Provider: Set SunJCE provider property [Cipher.DES SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [Cipher.DESede/com.sun.crypto.provider.DESedeCipher]
+		Provider: Set SunJCE provider property [Alg.Alias.Cipher.TripleDES/DESede]
+		Provider: Set SunJCE provider property [Cipher.DESede SupportedModes/ECB|CBC|PCBC|CTR|CTS|CFB|OFB|CFB8|CFB16|CFB24|CFB32|CFB40|CFB48|CFB56|CFB64|OFB8|OFB16|OFB24|OFB32|OFB40|OFB48|OFB56|OFB64]
+		Provider: Set SunJCE provider property [Cipher.DESede SupportedPaddings/NOPADDING|PKCS5PADDING|ISO10126PADDING]
+		Provider: Set SunJCE provider property [Cipher.DESede SupportedKeyFormats/RAW]
+		mmap succeeded at chunk 207  0x000000000cf00000 with len = 1048576
+		Provider: Set SunJCE provider property [Cipher.DESedeWrap/com.sun.crypto.provider.DESedeWrapCipher]
+		Provider: Set SunJCE provider property [Cipher.DESedeWrap SupportedModes/CBC]
+		Provider: Set SunJCE provider property [Cipher.DESedeWrap SupportedPaddings/NOPADDING]
+		Provider: Set SunJCE provider property [Cipher.DESedeWrap SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [Cipher.PBEWithMD5AndDES/com.sun.crypto.provider.PBEWithMD5AndDESCipher]
+		Provider: Set SunJCE provider property [Alg.Alias.Cipher.OID.1.2.840.113549.1.5.3/PBEWithMD5AndDES]
+		Provider: Set SunJCE provider property [Alg.Alias.Cipher.1.2.840.113549.1.5.3/PBEWithMD5AndDES]
+		Provider: Set SunJCE provider property [Cipher.PBEWithMD5AndTripleDES/com.sun.crypto.provider.PBEWithMD5AndTripleDESCipher]
+		Provider: Set SunJCE provider property [Cipher.PBEWithSHA1AndRC2_40/com.sun.crypto.provider.PKCS12PBECipherCore$PBEWithSHA1AndRC2_40]
+		Provider: Set SunJCE provider property [Alg.Alias.Cipher.OID.1.2.840.113549.1.12.1.6/PBEWithSHA1AndRC2_40]
+		Provider: Set SunJCE provider property [Alg.Alias.Cipher.1.2.840.113549.1.12.1.6/PBEWithSHA1AndRC2_40]
+		Provider: Set SunJCE provider property [Cipher.PBEWithSHA1AndDESede/com.sun.crypto.provider.PKCS12PBECipherCore$PBEWithSHA1AndDESede]
+		Provider: Set SunJCE provider property [Alg.Alias.Cipher.OID.1.2.840.113549.1.12.1.3/PBEWithSHA1AndDESede]
+		Provider: Set SunJCE provider property [Alg.Alias.Cipher.1.2.840.113549.1.12.1.3/PBEWithSHA1AndDESede]
+		Provider: Set SunJCE provider property [Cipher.Blowfish/com.sun.crypto.provider.BlowfishCipher]
+		Provider: Set SunJCE provider property [Cipher.Blowfish SupportedModes/ECB|CBC|PCBC|CTR|CTS|CFB|OFB|CFB8|CFB16|CFB24|CFB32|CFB40|CFB48|CFB56|CFB64|OFB8|OFB16|OFB24|OFB32|OFB40|OFB48|OFB56|OFB64]
+		Provider: Set SunJCE provider property [Cipher.Blowfish SupportedPaddings/NOPADDING|PKCS5PADDING|ISO10126PADDING]
+		Provider: Set SunJCE provider property [Cipher.Blowfish SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [Cipher.AES/com.sun.crypto.provider.AESCipher]
+		Provider: Set SunJCE provider property [Alg.Alias.Cipher.Rijndael/AES]
+		Provider: Set SunJCE provider property [Cipher.AES SupportedModes/ECB|CBC|PCBC|CTR|CTS|CFB|OFB|CFB8|CFB16|CFB24|CFB32|CFB40|CFB48|CFB56|CFB64|OFB8|OFB16|OFB24|OFB32|OFB40|OFB48|OFB56|OFB64|CFB72|CFB80|CFB88|CFB96|CFB104|CFB112|CFB120|CFB128|OFB72|OFB80|OFB88|OFB96|OFB104|OFB112|OFB120|OFB128]
+		Provider: Set SunJCE provider property [Cipher.AES SupportedPaddings/NOPADDING|PKCS5PADDING|ISO10126PADDING]
+		Provider: Set SunJCE provider property [Cipher.AES SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [Cipher.AESWrap/com.sun.crypto.provider.AESWrapCipher]
+		Provider: Set SunJCE provider property [Cipher.AESWrap SupportedModes/ECB]
+		Provider: Set SunJCE provider property [Cipher.AESWrap SupportedPaddings/NOPADDING]
+		Provider: Set SunJCE provider property [Cipher.AESWrap SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [Cipher.RC2/com.sun.crypto.provider.RC2Cipher]
+		Provider: Set SunJCE provider property [Cipher.RC2 SupportedModes/ECB|CBC|PCBC|CTR|CTS|CFB|OFB|CFB8|CFB16|CFB24|CFB32|CFB40|CFB48|CFB56|CFB64|OFB8|OFB16|OFB24|OFB32|OFB40|OFB48|OFB56|OFB64]
+		Provider: Set SunJCE provider property [Cipher.RC2 SupportedPaddings/NOPADDING|PKCS5PADDING|ISO10126PADDING]
+		Provider: Set SunJCE provider property [Cipher.RC2 SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [Cipher.ARCFOUR/com.sun.crypto.provider.ARCFOURCipher]
+		Provider: Set SunJCE provider property [Alg.Alias.Cipher.RC4/ARCFOUR]
+		Provider: Set SunJCE provider property [Cipher.ARCFOUR SupportedModes/ECB]
+		Provider: Set SunJCE provider property [Cipher.ARCFOUR SupportedPaddings/NOPADDING]
+		Provider: Set SunJCE provider property [Cipher.ARCFOUR SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [KeyGenerator.DES/com.sun.crypto.provider.DESKeyGenerator]
+		Provider: Set SunJCE provider property [KeyGenerator.DESede/com.sun.crypto.provider.DESedeKeyGenerator]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyGenerator.TripleDES/DESede]
+		Provider: Set SunJCE provider property [KeyGenerator.Blowfish/com.sun.crypto.provider.BlowfishKeyGenerator]
+		Provider: Set SunJCE provider property [KeyGenerator.AES/com.sun.crypto.provider.AESKeyGenerator]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyGenerator.Rijndael/AES]
+		Provider: Set SunJCE provider property [KeyGenerator.RC2/com.sun.crypto.provider.KeyGeneratorCore$RC2KeyGenerator]
+		Provider: Set SunJCE provider property [KeyGenerator.ARCFOUR/com.sun.crypto.provider.KeyGeneratorCore$ARCFOURKeyGenerator]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyGenerator.RC4/ARCFOUR]
+		Provider: Set SunJCE provider property [KeyGenerator.HmacMD5/com.sun.crypto.provider.HmacMD5KeyGenerator]
+		Provider: Set SunJCE provider property [KeyGenerator.HmacSHA1/com.sun.crypto.provider.HmacSHA1KeyGenerator]
+		Provider: Set SunJCE provider property [KeyGenerator.HmacSHA256/com.sun.crypto.provider.KeyGeneratorCore$HmacSHA256KG]
+		Provider: Set SunJCE provider property [KeyGenerator.HmacSHA384/com.sun.crypto.provider.KeyGeneratorCore$HmacSHA384KG]
+		Provider: Set SunJCE provider property [KeyGenerator.HmacSHA512/com.sun.crypto.provider.KeyGeneratorCore$HmacSHA512KG]
+		Provider: Set SunJCE provider property [KeyPairGenerator.DiffieHellman/com.sun.crypto.provider.DHKeyPairGenerator]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyPairGenerator.DH/DiffieHellman]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyPairGenerator.OID.1.2.840.113549.1.3.1/DiffieHellman]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyPairGenerator.1.2.840.113549.1.3.1/DiffieHellman]
+		Provider: Set SunJCE provider property [AlgorithmParameterGenerator.DiffieHellman/com.sun.crypto.provider.DHParameterGenerator]
+		Provider: Set SunJCE provider property [Alg.Alias.AlgorithmParameterGenerator.DH/DiffieHellman]
+		Provider: Set SunJCE provider property [Alg.Alias.AlgorithmParameterGenerator.OID.1.2.840.113549.1.3.1/DiffieHellman]
+		Provider: Set SunJCE provider property [Alg.Alias.AlgorithmParameterGenerator.1.2.840.113549.1.3.1/DiffieHellman]
+		Provider: Set SunJCE provider property [KeyAgreement.DiffieHellman/com.sun.crypto.provider.DHKeyAgreement]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyAgreement.DH/DiffieHellman]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyAgreement.OID.1.2.840.113549.1.3.1/DiffieHellman]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyAgreement.1.2.840.113549.1.3.1/DiffieHellman]
+		Provider: Set SunJCE provider property [KeyAgreement.DiffieHellman SupportedKeyClasses/javax.crypto.interfaces.DHPublicKey|javax.crypto.interfaces.DHPrivateKey]
+		Provider: Set SunJCE provider property [AlgorithmParameters.DiffieHellman/com.sun.crypto.provider.DHParameters]
+		Provider: Set SunJCE provider property [Alg.Alias.AlgorithmParameters.DH/DiffieHellman]
+		Provider: Set SunJCE provider property [Alg.Alias.AlgorithmParameters.OID.1.2.840.113549.1.3.1/DiffieHellman]
+		Provider: Set SunJCE provider property [Alg.Alias.AlgorithmParameters.1.2.840.113549.1.3.1/DiffieHellman]
+		Provider: Set SunJCE provider property [AlgorithmParameters.DES/com.sun.crypto.provider.DESParameters]
+		Provider: Set SunJCE provider property [AlgorithmParameters.DESede/com.sun.crypto.provider.DESedeParameters]
+		Provider: Set SunJCE provider property [Alg.Alias.AlgorithmParameters.TripleDES/DESede]
+		Provider: Set SunJCE provider property [AlgorithmParameters.PBE/com.sun.crypto.provider.PBEParameters]
+		Provider: Set SunJCE provider property [AlgorithmParameters.PBEWithMD5AndDES/com.sun.crypto.provider.PBEParameters]
+		Provider: Set SunJCE provider property [Alg.Alias.AlgorithmParameters.OID.1.2.840.113549.1.5.3/PBEWithMD5AndDES]
+		Provider: Set SunJCE provider property [Alg.Alias.AlgorithmParameters.1.2.840.113549.1.5.3/PBEWithMD5AndDES]
+		Provider: Set SunJCE provider property [AlgorithmParameters.PBEWithMD5AndTripleDES/com.sun.crypto.provider.PBEParameters]
+		Provider: Set SunJCE provider property [AlgorithmParameters.PBEWithSHA1AndDESede/com.sun.crypto.provider.PBEParameters]
+		Provider: Set SunJCE provider property [Alg.Alias.AlgorithmParameters.OID.1.2.840.113549.1.12.1.3/PBEWithSHA1AndDESede]
+		Provider: Set SunJCE provider property [Alg.Alias.AlgorithmParameters.1.2.840.113549.1.12.1.3/PBEWithSHA1AndDESede]
+		Provider: Set SunJCE provider property [AlgorithmParameters.PBEWithSHA1AndRC2_40/com.sun.crypto.provider.PBEParameters]
+		Provider: Set SunJCE provider property [Alg.Alias.AlgorithmParameters.OID.1.2.840.113549.1.12.1.6/PBEWithSHA1AndRC2_40]
+		Provider: Set SunJCE provider property [Alg.Alias.AlgorithmParameters.1.2.840.113549.1.12.1.6/PBEWithSHA1AndRC2_40]
+		Provider: Set SunJCE provider property [AlgorithmParameters.Blowfish/com.sun.crypto.provider.BlowfishParameters]
+		Provider: Set SunJCE provider property [AlgorithmParameters.AES/com.sun.crypto.provider.AESParameters]
+		Provider: Set SunJCE provider property [Alg.Alias.AlgorithmParameters.Rijndael/AES]
+		Provider: Set SunJCE provider property [AlgorithmParameters.RC2/com.sun.crypto.provider.RC2Parameters]
+		Provider: Set SunJCE provider property [AlgorithmParameters.OAEP/com.sun.crypto.provider.OAEPParameters]
+		Provider: Set SunJCE provider property [KeyFactory.DiffieHellman/com.sun.crypto.provider.DHKeyFactory]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyFactory.DH/DiffieHellman]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyFactory.OID.1.2.840.113549.1.3.1/DiffieHellman]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyFactory.1.2.840.113549.1.3.1/DiffieHellman]
+		Provider: Set SunJCE provider property [SecretKeyFactory.DES/com.sun.crypto.provider.DESKeyFactory]
+		Provider: Set SunJCE provider property [SecretKeyFactory.DESede/com.sun.crypto.provider.DESedeKeyFactory]
+		Provider: Set SunJCE provider property [Alg.Alias.SecretKeyFactory.TripleDES/DESede]
+		Provider: Set SunJCE provider property [SecretKeyFactory.PBEWithMD5AndDES/com.sun.crypto.provider.PBEKeyFactory$PBEWithMD5AndDES]
+		Provider: Set SunJCE provider property [Alg.Alias.SecretKeyFactory.OID.1.2.840.113549.1.5.3/PBEWithMD5AndDES]
+		Provider: Set SunJCE provider property [Alg.Alias.SecretKeyFactory.1.2.840.113549.1.5.3/PBEWithMD5AndDES]
+		Provider: Set SunJCE provider property [Alg.Alias.SecretKeyFactory.PBE/PBEWithMD5AndDES]
+		Provider: Set SunJCE provider property [SecretKeyFactory.PBEWithMD5AndTripleDES/com.sun.crypto.provider.PBEKeyFactory$PBEWithMD5AndTripleDES]
+		Provider: Set SunJCE provider property [SecretKeyFactory.PBEWithSHA1AndDESede/com.sun.crypto.provider.PBEKeyFactory$PBEWithSHA1AndDESede]
+		Provider: Set SunJCE provider property [Alg.Alias.SecretKeyFactory.OID.1.2.840.113549.1.12.1.3/PBEWithSHA1AndDESede]
+		Provider: Set SunJCE provider property [Alg.Alias.SecretKeyFactory.1.2.840.113549.1.12.1.3/PBEWithSHA1AndDESede]
+		Provider: Set SunJCE provider property [SecretKeyFactory.PBEWithSHA1AndRC2_40/com.sun.crypto.provider.PBEKeyFactory$PBEWithSHA1AndRC2_40]
+		Provider: Set SunJCE provider property [Alg.Alias.SecretKeyFactory.OID.1.2.840.113549.1.12.1.6/PBEWithSHA1AndRC2_40]
+		Provider: Set SunJCE provider property [Alg.Alias.SecretKeyFactory.1.2.840.113549.1.12.1.6/PBEWithSHA1AndRC2_40]
+		Provider: Set SunJCE provider property [SecretKeyFactory.PBKDF2WithHmacSHA1/com.sun.crypto.provider.PBKDF2HmacSHA1Factory]
+		Provider: Set SunJCE provider property [Alg.Alias.SecretKeyFactory.OID.1.2.840.113549.1.5.12/PBKDF2WithHmacSHA1]
+		Provider: Set SunJCE provider property [Alg.Alias.SecretKeyFactory.1.2.840.113549.1.5.12/PBKDF2WithHmacSHA1]
+		Provider: Set SunJCE provider property [Mac.HmacMD5/com.sun.crypto.provider.HmacMD5]
+		Provider: Set SunJCE provider property [Mac.HmacSHA1/com.sun.crypto.provider.HmacSHA1]
+		Provider: Set SunJCE provider property [Mac.HmacSHA256/com.sun.crypto.provider.HmacCore$HmacSHA256]
+		Provider: Set SunJCE provider property [Mac.HmacSHA384/com.sun.crypto.provider.HmacCore$HmacSHA384]
+		Provider: Set SunJCE provider property [Mac.HmacSHA512/com.sun.crypto.provider.HmacCore$HmacSHA512]
+		Provider: Set SunJCE provider property [Mac.HmacPBESHA1/com.sun.crypto.provider.HmacPKCS12PBESHA1]
+		Provider: Set SunJCE provider property [Mac.SslMacMD5/com.sun.crypto.provider.SslMacCore$SslMacMD5]
+		Provider: Set SunJCE provider property [Mac.SslMacSHA1/com.sun.crypto.provider.SslMacCore$SslMacSHA1]
+		Provider: Set SunJCE provider property [Mac.HmacMD5 SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [Mac.HmacSHA1 SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [Mac.HmacSHA256 SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [Mac.HmacSHA384 SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [Mac.HmacSHA512 SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [Mac.HmacPBESHA1 SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [Mac.SslMacMD5 SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [Mac.SslMacSHA1 SupportedKeyFormats/RAW]
+		Provider: Set SunJCE provider property [KeyStore.JCEKS/com.sun.crypto.provider.JceKeyStore]
+		Provider: Set SunJCE provider property [KeyGenerator.SunTlsPrf/com.sun.crypto.provider.TlsPrfGenerator$V10]
+		Provider: Set SunJCE provider property [KeyGenerator.SunTls12Prf/com.sun.crypto.provider.TlsPrfGenerator$V12]
+		Provider: Set SunJCE provider property [KeyGenerator.SunTlsMasterSecret/com.sun.crypto.provider.TlsMasterSecretGenerator]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyGenerator.SunTls12MasterSecret/SunTlsMasterSecret]
+		Provider: Set SunJCE provider property [KeyGenerator.SunTlsKeyMaterial/com.sun.crypto.provider.TlsKeyMaterialGenerator]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyGenerator.SunTls12KeyMaterial/SunTlsKeyMaterial]
+		Provider: Set SunJCE provider property [KeyGenerator.SunTlsRsaPremasterSecret/com.sun.crypto.provider.TlsRsaPremasterSecretGenerator]
+		Provider: Set SunJCE provider property [Alg.Alias.KeyGenerator.SunTls12RsaPremasterSecret/SunTlsRsaPremasterSecret]
+		ProviderConfig: Loaded provider SunJCE version 1.7
+		ProviderConfig: Loading provider: sun.security.jgss.SunProvider
+		Found path bootstrap sun/security/jgss/SunProvider.class
+		Found path bootstrap sun/security/jgss/SunProvider$1.class
+		Provider: Set SunJGSS provider property [GssApiMechanism.1.2.840.113554.1.2.2/sun.security.jgss.krb5.Krb5MechFactory]
+		Provider: Set SunJGSS provider property [GssApiMechanism.1.3.6.1.5.5.2/sun.security.jgss.spnego.SpNegoMechFactory]
+		Provider: Set SunJGSS provider property [GssApiMechanism.1.2.840.113554.1.2.2/sun.security.jgss.krb5.Krb5MechFactory]
+		Provider: Set SunJGSS provider property [GssApiMechanism.1.3.6.1.5.5.2/sun.security.jgss.spnego.SpNegoMechFactory]
+		ProviderConfig: Loaded provider SunJGSS version 1.7
+		ProviderConfig: Loading provider: com.sun.security.sasl.Provider
+		Found path bootstrap com/sun/security/sasl/Provider.class
+		Found path bootstrap com/sun/security/sasl/Provider$1.class
+		Provider: Set SunSASL provider property [SaslClientFactory.DIGEST-MD5/com.sun.security.sasl.digest.FactoryImpl]
+		Provider: Set SunSASL provider property [SaslClientFactory.NTLM/com.sun.security.sasl.ntlm.FactoryImpl]
+		Provider: Set SunSASL provider property [SaslClientFactory.GSSAPI/com.sun.security.sasl.gsskerb.FactoryImpl]
+		Provider: Set SunSASL provider property [SaslClientFactory.EXTERNAL/com.sun.security.sasl.ClientFactoryImpl]
+		Provider: Set SunSASL provider property [SaslClientFactory.PLAIN/com.sun.security.sasl.ClientFactoryImpl]
+		Provider: Set SunSASL provider property [SaslClientFactory.CRAM-MD5/com.sun.security.sasl.ClientFactoryImpl]
+		Provider: Set SunSASL provider property [SaslServerFactory.CRAM-MD5/com.sun.security.sasl.ServerFactoryImpl]
+		Provider: Set SunSASL provider property [SaslServerFactory.GSSAPI/com.sun.security.sasl.gsskerb.FactoryImpl]
+		Provider: Set SunSASL provider property [SaslServerFactory.DIGEST-MD5/com.sun.security.sasl.digest.FactoryImpl]
+		Provider: Set SunSASL provider property [SaslServerFactory.NTLM/com.sun.security.sasl.ntlm.FactoryImpl]
+		ProviderConfig: Loaded provider SunSASL version 1.7
+		securerandom 1 Error constructing implementation (algorithm: SHA, provider: SUN, class: sun.security.provider.SHA)
+		java.security.NoSuchAlgorithmException: 1 Error constructing implementation (algorithm: SHA, provider: SUN, class: sun.security.provider.SHA)
+			at java.security.Provider$Service.newInstance(Provider.java:1272)
+			at sun.security.jca.GetInstance.getInstance(GetInstance.java:236)
+			at sun.security.jca.GetInstance.getInstance(GetInstance.java:164)
+			at java.security.Security.getImpl(Security.java:695)
+			at java.security.MessageDigest.getInstance(MessageDigest.java:160)
+			at sun.security.provider.SecureRandom.init(SecureRandom.java:106)
+			at sun.security.provider.SecureRandom.<init>(SecureRandom.java:79)
+			at java.security.SecureRandom.getDefaultPRNG(SecureRandom.java:193)
+			at java.security.SecureRandom.<init>(SecureRandom.java:155)
+			at org.xbill.DNS.UDPClient.<clinit>(UDPClient.java:17)
+			at org.jikesrvm.classloader.RVMClass.initialize(RVMClass.java:1752)
+			at org.jikesrvm.classloader.RVMClass.prepareForFirstUse(RVMClass.java:1804)
+			at org.jikesrvm.runtime.RuntimeEntrypoints.initializeClassForDynamicLink(RuntimeEntrypoints.java:615)
+			at org.jikesrvm.classloader.TableBasedDynamicLinker.resolveMember(TableBasedDynamicLinker.java:79)
+			at org.jikesrvm.classloader.TableBasedDynamicLinker.resolveMember(TableBasedDynamicLinker.java:67)
+			at org.xbill.DNS.SimpleResolver.send(SimpleResolver.java:257)
+			at dig.main(dig.java:196)
+			at .<invisible method>(Unknown Source)
+			at org.jikesrvm.runtime.Reflection.outOfLineInvoke(Reflection.java:222)
+			at org.jikesrvm.runtime.Reflection.invoke(Reflection.java:93)
+			at org.jam.runtime.MainThread.run(MainThread.java:124)
+		Caused by: java.lang.NullPointerException
+		Exception in thread "dig" java.lang.InternalError: internal error: SHA-1 not available.
+			at sun.security.provider.SecureRandom.init(SecureRandom.java:110)
+			at sun.security.provider.SecureRandom.<init>(SecureRandom.java:79)
+			at java.security.SecureRandom.getDefaultPRNG(SecureRandom.java:193)
+			at java.security.SecureRandom.<init>(SecureRandom.java:155)
+			at org.xbill.DNS.UDPClient.<clinit>(UDPClient.java:17)
+			at org.jikesrvm.classloader.RVMClass.initialize(RVMClass.java:1752)
+			at org.jikesrvm.classloader.RVMClass.prepareForFirstUse(RVMClass.java:1804)
+			at org.jikesrvm.runtime.RuntimeEntrypoints.initializeClassForDynamicLink(RuntimeEntrypoints.java:615)
+			at org.jikesrvm.classloader.TableBasedDynamicLinker.resolveMember(TableBasedDynamicLinker.java:79)
+			at org.jikesrvm.classloader.TableBasedDynamicLinker.resolveMember(TableBasedDynamicLinker.java:67)
+			at org.xbill.DNS.SimpleResolver.send(SimpleResolver.java:257)
+			at dig.main(dig.java:196)
+			at .<invisible method>(Unknown Source)
+			at org.jikesrvm.runtime.Reflection.outOfLineInvoke(Reflection.java:222)
+			at org.jikesrvm.runtime.Reflection.invoke(Reflection.java:93)
+			at org.jam.runtime.MainThread.run(MainThread.java:124)
+		qemu-system-x86_64: terminating on signal 2 from pid 2098 (<unknown process>)
+		joe@JOE-2 BaseBaseRefCount_x86_64-osx % 
+
+
 ## April 9, 2022
 
 Made it through a garbage collection cycle but stuck in the blockForGC()
