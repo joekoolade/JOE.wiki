@@ -1,7 +1,7 @@
 # What' Happening
 
 ## November 9, 2024
-Making more progress on running the dig program. Using the jdk7-joe repository for the jre libraries. Just slowly reimplementing the library classes to use JOE. Below is the latest progress:
+Leisurely making progress on running the dig program. Using the jdk7-joe repository for the jre libraries. Just slowly reimplementing the library classes. From the latest log, DatagramChannelImpl.connect() needs to be reimplemented:
 
     Found path bootstrap sun/security/provider/SeedGenerator$ThreadedSeedGenerator.class
     get property sun.net.maxDatagramSockets
@@ -34,11 +34,11 @@ Making more progress on running the dig program. Using the jdk7-joe repository f
     Found path bootstrap sun/security/provider/ByteArrayAccess.class
     get property os.arch
     File /tmp
-Found path bootstrap java/nio/file/FileSystems.class
-mmap succeeded at chunk 212  0x000000000d400000 with len = 1048576
-Found path bootstrap java/nio/file/FileSystems$DefaultFileSystemHolder.class
-Found path bootstrap java/nio/file/FileSystems$DefaultFileSystemHolder$1.class
-get property java.nio.file.spi.DefaultFileSystemProvider
+    Found path bootstrap java/nio/file/FileSystems.class
+    mmap succeeded at chunk 212  0x000000000d400000 with len = 1048576
+    Found path bootstrap java/nio/file/FileSystems$DefaultFileSystemHolder.class
+    Found path bootstrap java/nio/file/FileSystems$DefaultFileSystemHolder$1.class
+    get property java.nio.file.spi.DefaultFileSystemProvider
     Found path bootstrap java/net/URI.class
     Found path bootstrap java/net/URI$Parser.class
     mmap succeeded at chunk 213  0x000000000d500000 with len = 1048576
